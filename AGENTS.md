@@ -31,7 +31,7 @@ make test  # full suite; needs Docker postgres + mysql
 ## Editing rules
 - Python 3.10+, `from __future__ import annotations`, `|` unions
 - 100 char line limit
-- Backends: `common.py` changes affect `_asyncpg.py`, `_aiomysql.py`, `_aiopg.py`, `_aiosqlite.py`, `_aioodbc.py`, `_trio_mysql.py`
+- Backends: `common.py` changes affect `asyncpg.py`, `aiomysql.py`, `aiopg.py`, `aiosqlite.py`, `aioodbc.py`, `trio_mysql.py`
 - Tests: prefer `db` fixture tests over backend internals
 - Do not commit `uv.lock` unless deps intentionally changed
 

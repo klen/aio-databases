@@ -4,9 +4,9 @@ import asyncpg
 import pytest
 
 from aio_databases import Database
-from aio_databases.backends._asyncpg import Connection as AsyncPGConnection
-from aio_databases.backends._dummy import Backend as DummyBackend
-from aio_databases.backends._dummy import Connection as DummyConnection
+from aio_databases.backends.asyncpg import Connection as AsyncPGConnection
+from aio_databases.backends.dummy import Backend as DummyBackend
+from aio_databases.backends.dummy import Connection as DummyConnection
 
 
 class RawConn:

@@ -355,43 +355,43 @@ class ABCDatabaseBackend(abc.ABC, Generic[TVConnection]):
 #  Import available backends
 #  -------------------------
 
-from ._dummy import Backend as DummyBackend  # A dummy backend for testing
+from .dummy import Backend as DummyBackend  # A dummy backend for testing
 
 assert issubclass(DummyBackend, ABCDatabaseBackend)
 
 with suppress(ImportError):
-    from ._aiosqlite import Backend as AIOSQLiteBackend
+    from .aiosqlite import Backend as AIOSQLiteBackend
 
     assert issubclass(AIOSQLiteBackend, ABCDatabaseBackend)
 
 with suppress(ImportError):
-    from ._aiopg import Backend as AIOPGBackend
-    from ._aiopg import PoolBackend as AIOPGPoolBackend
+    from .aiopg import Backend as AIOPGBackend
+    from .aiopg import PoolBackend as AIOPGPoolBackend
 
     assert issubclass(AIOPGBackend, ABCDatabaseBackend)
     assert issubclass(AIOPGPoolBackend, ABCDatabaseBackend)
 
 with suppress(ImportError):
-    from ._asyncpg import Backend as AsyncPGBackend
-    from ._asyncpg import PoolBackend as AsyncPGPoolBackend
+    from .asyncpg import Backend as AsyncPGBackend
+    from .asyncpg import PoolBackend as AsyncPGPoolBackend
 
     assert issubclass(AsyncPGBackend, ABCDatabaseBackend)
     assert issubclass(AsyncPGPoolBackend, ABCDatabaseBackend)
 
 with suppress(ImportError):
-    from ._aiomysql import Backend as AIOMySQLBackend
-    from ._aiomysql import PoolBackend as AIOMySQLPoolBackend
+    from .aiomysql import Backend as AIOMySQLBackend
+    from .aiomysql import PoolBackend as AIOMySQLPoolBackend
 
     assert issubclass(AIOMySQLBackend, ABCDatabaseBackend)
     assert issubclass(AIOMySQLPoolBackend, ABCDatabaseBackend)
 
 with suppress(ImportError):
-    from ._aioodbc import Backend as AIOODBCBackend
+    from .aioodbc import Backend as AIOODBCBackend
 
     assert issubclass(AIOODBCBackend, ABCDatabaseBackend)
 
 with suppress(ImportError):
-    from ._trio_mysql import Backend as TrioMySQLBackend
+    from .trio_mysql import Backend as TrioMySQLBackend
 
     assert issubclass(TrioMySQLBackend, ABCDatabaseBackend)
 
