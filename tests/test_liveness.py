@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncpg
 import pytest
 
 from aio_databases import Database
@@ -89,8 +90,12 @@ def test_asyncpg_connection_is_ready():
             return self.closed
 
     class DetachedProxy:
+        """A released PoolConnectionProxy (asyncpg raises InterfaceError)."""
+
         def is_closed(self):
-            raise AttributeError("connection has been released")
+            raise asyncpg.InterfaceError(
+                "cannot call Connection.is_closed(): connection has been released back to the pool"
+            )
 
     conn = AsyncPGConnection.__new__(AsyncPGConnection)
     conn._conn = None

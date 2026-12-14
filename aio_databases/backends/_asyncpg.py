@@ -49,9 +49,9 @@ class Connection(ABCConnection[asyncpg.Connection]):
 
         try:
             return not conn.is_closed()
-        except AttributeError:
-            # A released PoolConnectionProxy detaches its underlying connection,
-            # so attribute access raises AttributeError: it is not ready.
+        except (AttributeError, asyncpg.exceptions.InterfaceError):
+            # A released PoolConnectionProxy detaches its underlying connection, so it
+            # raises on any call (InterfaceError) or attribute access (AttributeError).
             return False
 
     async def _execute(self, query: str, *params, **options) -> Any:
